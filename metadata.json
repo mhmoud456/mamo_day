@@ -1,0 +1,10 @@
+{
+  "name": "Mamo_Day",
+  "description": "تطبيق إنتاجية وإدارة وقت شخصي مدعوم بالذكاء الاصطناعي لتنظيم اليوم، هندسة الوقت (50/10)، حماية النوم، واكتشاف أنماط التسويف.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

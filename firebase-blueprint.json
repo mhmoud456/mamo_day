@@ -1,0 +1,784 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User energy preferences, sleep target, and focus cycle configuration.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "defaultSleepTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "defaultWakeTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "defaultPeakWindow": {
+          "type": "string",
+          "enum": ["morning", "afternoon", "evening", "custom"]
+        },
+        "defaultCustomPeakStart": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "defaultCustomPeakEnd": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "focusMinutes": {
+          "type": "integer"
+        },
+        "breakMinutes": {
+          "type": "integer"
+        },
+        "bufferPercent": {
+          "type": "integer"
+        },
+        "notifyEnabled": {
+          "type": "boolean"
+        },
+        "notifyLeadMinutes": {
+          "type": "integer"
+        },
+        "notifySound": {
+          "type": "boolean"
+        },
+        "notifyPreBreak": {
+          "type": "boolean"
+        },
+        "enrolledClassId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "enrolledClassName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "preferredAiMode": {
+          "type": "string",
+          "enum": ["flash-lite", "flash"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "defaultSleepTime",
+        "defaultWakeTime",
+        "defaultPeakWindow",
+        "focusMinutes",
+        "breakMinutes",
+        "bufferPercent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Commitment": {
+      "title": "Commitment",
+      "description": "Recurring fixed commitment such as lectures, workouts, or deep work routines.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["work_study", "tech_dev", "sports", "rest", "personal"]
+        },
+        "startTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "endTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "daysOfWeek": {
+          "type": "array"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "category",
+        "startTime",
+        "endTime",
+        "daysOfWeek",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyPlan": {
+      "title": "DailyPlan",
+      "description": "AI-engineered daily time-blocking plan with Top 3 Non-Negotiables and 5-minute starter.",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sleepTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "wakeTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "peakWindow": {
+          "type": "string",
+          "enum": ["morning", "afternoon", "evening", "custom"]
+        },
+        "peakStart": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "peakEnd": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "rawInput": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "overloadWarning": {
+          "type": "object"
+        },
+        "top3NonNegotiables": {
+          "type": "array"
+        },
+        "fiveMinuteStarter": {
+          "type": "object"
+        },
+        "blocks": {
+          "type": "array"
+        },
+        "balanceSummary": {
+          "type": "object"
+        },
+        "captainBrief": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "isShutdownCompleted": {
+          "type": "boolean"
+        },
+        "middayEnergyCheck": {
+          "type": "string",
+          "enum": ["high", "moderate", "drained"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "dateKey",
+        "userId",
+        "sleepTime",
+        "wakeTime",
+        "peakWindow",
+        "peakStart",
+        "peakEnd",
+        "rawInput",
+        "overloadWarning",
+        "top3NonNegotiables",
+        "fiveMinuteStarter",
+        "blocks",
+        "balanceSummary",
+        "captainBrief",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EveningReview": {
+      "title": "EveningReview",
+      "description": "End-of-day completion summary, procrastination reasons, and Gemini pattern insights.",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completedCount": {
+          "type": "integer"
+        },
+        "totalCount": {
+          "type": "integer"
+        },
+        "completionRate": {
+          "type": "integer"
+        },
+        "energyLevel": {
+          "type": "string",
+          "enum": ["high", "moderate", "drained"]
+        },
+        "deferredItems": {
+          "type": "array"
+        },
+        "userReflection": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "procrastinationPattern": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "tomorrowAdjustment": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "sleepProtected": {
+          "type": "boolean"
+        },
+        "implementationIntention": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "dateKey",
+        "userId",
+        "completedCount",
+        "totalCount",
+        "completionRate",
+        "energyLevel",
+        "deferredItems",
+        "userReflection",
+        "procrastinationPattern",
+        "tomorrowAdjustment",
+        "sleepProtected",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Personal daily diary entry and lasting memory keepsake keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["grateful", "proud", "calm", "reflective", "challenged"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000
+        },
+        "highlight": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "isFavorite": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "dateKey",
+        "userId",
+        "title",
+        "mood",
+        "content",
+        "highlight",
+        "isFavorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyGoal": {
+      "title": "MonthlyGoal",
+      "description": "Long-term monthly goal with target value, current progress, and unit keyed by YYYY-MM.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthKey": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "category": {
+          "type": "string",
+          "enum": ["work_study", "tech_dev", "sports", "rest", "personal"]
+        },
+        "targetValue": {
+          "type": "integer"
+        },
+        "currentValue": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "monthKey",
+        "title",
+        "description",
+        "category",
+        "targetValue",
+        "currentValue",
+        "unit",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "Teacher-created transparent classroom cohort identified by join code ID.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "teacherId",
+        "teacherName",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassroomMember": {
+      "title": "ClassroomMember",
+      "description": "Consenting student enrollment in a classroom with live completion summary.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "consentAccepted": {
+          "type": "boolean"
+        },
+        "latestCompletedBlocks": {
+          "type": "integer"
+        },
+        "latestTotalBlocks": {
+          "type": "integer"
+        },
+        "latestCompletionRate": {
+          "type": "integer"
+        },
+        "lastPlanDateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "classId",
+        "teacherId",
+        "studentName",
+        "consentAccepted",
+        "latestCompletedBlocks",
+        "latestTotalBlocks",
+        "latestCompletionRate",
+        "lastPlanDateKey",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "ClassroomActivityLog": {
+      "title": "ClassroomActivityLog",
+      "description": "Consented student prompt, AI guidance, and task application tracking shared with the classroom teacher.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "promptText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "assistantReply": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "actionsSummary": {
+          "type": "array"
+        },
+        "trackedBlockIds": {
+          "type": "array"
+        },
+        "appliedCount": {
+          "type": "integer"
+        },
+        "totalSuggestedCount": {
+          "type": "integer"
+        },
+        "teacherFeedback": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "feedbackAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "classId",
+        "teacherId",
+        "studentId",
+        "studentName",
+        "dateKey",
+        "promptText",
+        "assistantReply",
+        "actionsSummary",
+        "trackedBlockIds",
+        "appliedCount",
+        "totalSuggestedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InboxTask": {
+      "title": "InboxTask",
+      "description": "Quickly captured unscheduled task or thought ready to be scheduled into a free slot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "enum": ["work_study", "tech_dev", "sports", "rest", "personal"] },
+        "cognitiveLoad": { "type": "string", "enum": ["heavy", "medium", "light"] },
+        "estimatedMinutes": { "type": "integer" },
+        "linkedGoalId": { "type": "string", "maxLength": 128 },
+        "isCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "category", "cognitiveLoad", "estimatedMinutes", "isCompleted", "createdAt", "updatedAt"]
+    },
+    "AssistantChat": {
+      "title": "AssistantChat",
+      "description": "Persistent daily chat transcript with Captain AI keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "userId", "messages", "createdAt", "updatedAt"]
+    },
+    "ClassroomAssignment": {
+      "title": "ClassroomAssignment",
+      "description": "Teacher-published class task or practice challenge that students can add to their daily plan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["work_study", "tech_dev", "sports", "rest", "personal"] },
+        "estimatedMinutes": { "type": "integer" },
+        "dueDateKey": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "classId", "teacherId", "title", "description", "category", "estimatedMinutes", "dueDateKey", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and energy/sleep defaults."
+    },
+    "/users/{userId}/commitments/{commitmentId}": {
+      "schema": { "$ref": "#/entities/Commitment" },
+      "description": "User recurring fixed commitments."
+    },
+    "/users/{userId}/dailyPlans/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyPlan" },
+      "description": "Daily time-blocked execution plans keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/eveningReviews/{dateKey}": {
+      "schema": { "$ref": "#/entities/EveningReview" },
+      "description": "Evening review and procrastination pattern analysis keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/journalEntries/{dateKey}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Personal daily journal entries and saved memories keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/monthlyGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/MonthlyGoal" },
+      "description": "Long-term monthly goals and progress tracking per user."
+    },
+    "/users/{userId}/inboxTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/InboxTask" },
+      "description": "Quick-capture unscheduled inbox tasks per user."
+    },
+    "/users/{userId}/assistantChats/{dateKey}": {
+      "schema": { "$ref": "#/entities/AssistantChat" },
+      "description": "Persistent Captain AI chat transcript per day."
+    },
+    "/classrooms/{classId}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "Teacher-owned transparent mentoring classroom cohorts."
+    },
+    "/classrooms/{classId}/members/{studentId}": {
+      "schema": { "$ref": "#/entities/ClassroomMember" },
+      "description": "Consenting students enrolled in a classroom with execution progress."
+    },
+    "/classrooms/{classId}/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ClassroomActivityLog" },
+      "description": "Consented student assistant queries, AI advice, teacher feedback, and task application logs."
+    },
+    "/classrooms/{classId}/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/ClassroomAssignment" },
+      "description": "Teacher-published assignments and study tasks for classroom students."
+    }
+  }
+}

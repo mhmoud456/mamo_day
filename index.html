@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#060913" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Mamo Daily" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Daily Captain — كابتن اليوم</title>
+    <meta
+      name="description"
+      content="تطبيق إنتاجية وإدارة وقت شخصي مدعوم بالذكاء الاصطناعي لتنظيم اليوم، هندسة الوقت (50/10)، حماية النوم، واكتشاف أنماط التسويف."
+    />
+    <meta property="og:title" content="Daily Captain — كابتن اليوم" />
+    <meta
+      property="og:description"
+      content="تطبيق إنتاجية وإدارة وقت شخصي مدعوم بالذكاء الاصطناعي لتنظيم اليوم، هندسة الوقت (50/10)، حماية النوم، واكتشاف أنماط التسويف."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('mamo_theme');
+          if (t === 'light') {
+            document.documentElement.classList.remove('dark');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#F4F7FB');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased selection:bg-emerald-500/20 selection:text-emerald-900 dark:selection:bg-[#14F1B8]/25 dark:selection:text-[#A7FDE5]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

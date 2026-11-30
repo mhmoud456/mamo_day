@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #f4f7fb;
+    --bg-gradient:
+      radial-gradient(ellipse 80% 48% at 15% -10%, rgba(16, 185, 129, 0.10), transparent 65%),
+      radial-gradient(ellipse 70% 44% at 88% 0%, rgba(14, 165, 233, 0.09), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(99, 102, 241, 0.05), transparent 70%);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-jade: #059669;
+    --accent-gold: #d97706;
+    --accent-mist: #0284c7;
+    --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+    --scrollbar-track: #edf2f7;
+
+    --glass-panel-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.72) 100%);
+    --glass-panel-border: rgba(15, 23, 42, 0.08);
+    --glass-panel-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 20px 44px -22px rgba(15, 23, 42, 0.14);
+
+    --glass-quiet-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 247, 251, 0.58) 100%);
+    --glass-quiet-border: rgba(15, 23, 42, 0.075);
+    --glass-quiet-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 10px 26px -18px rgba(15, 23, 42, 0.10);
+
+    --glass-well-bg: rgba(241, 245, 249, 0.86);
+    --glass-well-border: rgba(15, 23, 42, 0.09);
+
+    --glass-header-bg: rgba(244, 247, 251, 0.80);
+    --glass-header-border: rgba(15, 23, 42, 0.08);
+
+    --cta-bg: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --cta-hover-bg: linear-gradient(135deg, #059669 0%, #047857 100%);
+    --cta-color: #ffffff;
+    --cta-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 12px 26px -10px rgba(5, 150, 105, 0.42);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg-canvas: #060913;
+    --bg-gradient:
+      radial-gradient(ellipse 85% 50% at 50% -12%, rgba(20, 241, 184, 0.15), transparent 66%),
+      radial-gradient(ellipse 65% 42% at 92% 14%, rgba(56, 189, 248, 0.12), transparent 65%),
+      radial-gradient(ellipse 58% 42% at 6% 78%, rgba(139, 92, 246, 0.10), transparent 66%),
+      radial-gradient(ellipse 46% 32% at 80% 92%, rgba(251, 191, 36, 0.05), transparent 70%);
+    --text-primary: #f3f7ff;
+    --text-secondary: #9fb0c8;
+    --accent-jade: #14f1b8;
+    --accent-gold: #fbbf24;
+    --accent-mist: #38bdf8;
+    --scrollbar-thumb: rgba(148, 163, 184, 0.25);
+    --scrollbar-track: #060913;
+
+    --glass-panel-bg: linear-gradient(
+      148deg,
+      rgba(26, 38, 62, 0.72) 0%,
+      rgba(14, 21, 36, 0.80) 52%,
+      rgba(10, 15, 27, 0.88) 100%
+    );
+    --glass-panel-border: rgba(255, 255, 255, 0.12);
+    --glass-panel-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+      0 26px 54px -22px rgba(2, 6, 20, 0.86);
+
+    --glass-quiet-bg: linear-gradient(
+      155deg,
+      rgba(20, 30, 50, 0.62) 0%,
+      rgba(11, 17, 30, 0.74) 100%
+    );
+    --glass-quiet-border: rgba(255, 255, 255, 0.10);
+    --glass-quiet-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 14px 32px -20px rgba(2, 6, 20, 0.72);
+
+    --glass-well-bg: linear-gradient(
+      165deg,
+      rgba(11, 17, 30, 0.76) 0%,
+      rgba(7, 11, 21, 0.84) 100%
+    );
+    --glass-well-border: rgba(255, 255, 255, 0.105);
+
+    --glass-header-bg: rgba(7, 11, 22, 0.74);
+    --glass-header-border: rgba(255, 255, 255, 0.10);
+
+    --cta-bg: linear-gradient(135deg, #2ef7c5 0%, #0ec9a4 55%, #0ea5e9 135%);
+    --cta-hover-bg: linear-gradient(135deg, #52fad1 0%, #19dab4 55%, #38bdf8 135%);
+    --cta-color: #03130f;
+    --cta-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.48),
+      0 12px 30px -10px rgba(20, 241, 184, 0.50);
+  }
+
+  html {
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+  }
+
+  .font-mono-nums {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-jade);
+    outline-offset: 2px;
+  }
+
+  select option {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+.studio-panel {
+  background: var(--glass-panel-bg);
+  border: 1px solid var(--glass-panel-border);
+  box-shadow: var(--glass-panel-shadow);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+
+.studio-panel-quiet {
+  background: var(--glass-quiet-bg);
+  border: 1px solid var(--glass-quiet-border);
+  box-shadow: var(--glass-quiet-shadow);
+  backdrop-filter: blur(15px) saturate(145%);
+  -webkit-backdrop-filter: blur(15px) saturate(145%);
+}
+
+.studio-well {
+  background: var(--glass-well-bg);
+  border: 1px solid var(--glass-well-border);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+}
+
+.studio-glass-header {
+  background: var(--glass-header-bg);
+  border-color: var(--glass-header-border);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+}
+
+.studio-cta {
+  background: var(--cta-bg);
+  color: var(--cta-color);
+  box-shadow: var(--cta-shadow);
+}
+
+.studio-cta:hover {
+  background: var(--cta-hover-bg);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
